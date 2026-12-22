@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Merry Christmas — Cây thông dành riêng cho bạn</title>
+  <meta name="description" content="Tạo cây thông Noel 3D lấp lánh mang tên người thương và gửi bằng một đường link." />
+  <meta property="og:title" content="🎄 Merry Christmas!" />
+  <meta property="og:description" content="Có một cây thông Giáng sinh được làm riêng cho bạn. Mở ra xem nhé!" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎄</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="gold">
+  <canvas id="scene" aria-label="Cây thông Noel 3D lấp lánh"></canvas>
+  <div class="vignette"></div>
+  <header class="topbar">
+    <div class="brand">🎄 <span>Noel&nbsp;For&nbsp;You</span></div>
+    <div class="top-actions">
+      <button id="musicBtn" class="icon-btn" type="button" aria-label="Bật nhạc Giáng sinh" title="Nhạc Giáng sinh">♪</button>
+      <button id="shareBtn" class="icon-btn" type="button" aria-label="Chia sẻ" title="Chia sẻ">↗</button>
+    </div>
+  </header>
+  <main class="stage">
+    <section class="hero" id="hero">
+      <p class="eyebrow" id="eyebrow">Merry Christmas</p>
+      <h1 id="headline">Giáng Sinh<br /><em>An Lành</em></h1>
+      <p class="sub" id="subline">Kéo để xoay cây thông · Chạm vào cây để bắn pháo hoa ✨</p>
+      <div class="countdown" id="countdown" aria-live="polite"></div>
+    </section>
+    <section class="gift-card hidden" id="giftCard">
+      <button class="gift" id="giftBtn" type="button" aria-label="Mở quà">
+        <span class="gift-lid"></span><span class="gift-box"></span><span class="gift-ribbon"></span>
+      </button>
+      <p class="gift-hint">Chạm vào hộp quà để mở lời chúc 🎁</p>
+      <div class="letter hidden" id="letter">
+        <p class="letter-to" id="letterTo"></p>
+        <p class="letter-msg" id="letterMsg"></p>
+        <p class="letter-from" id="letterFrom"></p>
+      </div>
+      <button class="ghost-btn" id="makeOwnBtn" type="button">Tạo cây thông của riêng bạn →</button>
+    </section>
+    <section class="creator" id="creator">
+      <h2>Tạo cây thông tặng ai đó</h2>
+      <p class="creator-sub">Điền tên, viết lời chúc — nhận link gửi qua Zalo, Messenger, TikTok… Người nhận mở link là thấy cây thông mang tên họ.</p>
+      <label>Người nhận
+        <input id="inTo" type="text" maxlength="40" placeholder="Ví dụ: Bé Mây" autocomplete="off" />
+      </label>
+      <label>Lời chúc
+        <textarea id="inMsg" rows="3" maxlength="280" placeholder="Chúc bạn một mùa Giáng sinh ấm áp, nhiều niềm vui và thật nhiều quà xinh!"></textarea>
+      </label>
+      <div class="row">
+        <label class="grow">Người gửi
+          <input id="inFrom" type="text" maxlength="40" placeholder="Ví dụ: Khương" autocomplete="off" />
+        </label>
+        <label>Màu cây
+          <select id="inTheme">
+            <option value="gold">✨ Vàng kim</option>
+            <option value="pink">🌸 Hồng phấn</option>
+            <option value="ice">❄️ Xanh băng</option>
+            <option value="red">❤️ Đỏ Noel</option>
+          </select>
+        </label>
+      </div>
+      <button class="primary-btn" id="createBtn" type="button">Tạo link gửi tặng 🎁</button>
+      <div class="result hidden" id="result">
+        <input id="resultLink" type="text" readonly />
+        <div class="row">
+          <button class="primary-btn grow" id="copyBtn" type="button">Sao chép link</button>
+          <button class="ghost-btn grow" id="previewBtn" type="button">Xem thử</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div class="toast hidden" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
